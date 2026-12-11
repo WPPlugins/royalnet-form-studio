@@ -1,0 +1,491 @@
+/**
+ * RoyalNet Form Studio フロントエンドスタイル (Vanilla CSS)
+ *
+ * - 依存ゼロのVanilla CSS
+ * - ライトモード / ダークモード (body.rn-dark-mode) 完全対応
+ * - グラスモーフィズムと洗練されたフォーカスアニメーション
+ * - 親コンテナ幅への完全追従（固定max-width直書きなし）
+ */
+
+.rn-forms-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 32px;
+    border-radius: 20px;
+    font-family: inherit;
+    line-height: 1.5;
+    color: #0f172a;
+}
+
+/* バッジ位置バリエーション (after / before / right / none) */
+.rn-badge-pos-before .rn-form-label .rn-required,
+.rn-badge-pos-before .rn-form-label .rn-optional {
+    order: -1;
+}
+
+.rn-badge-pos-right .rn-form-label {
+    justify-content: space-between;
+}
+
+.rn-badge-pos-right .rn-form-label .rn-required,
+.rn-badge-pos-right .rn-form-label .rn-optional {
+    margin-left: auto;
+}
+
+.rn-badge-pos-none .rn-required,
+.rn-badge-pos-none .rn-optional {
+    display: none !important;
+}
+
+/* 他社テーマのダークモード規約にも対応 (テーマ非依存) */
+body.dark-mode .rn-forms-glass-card,
+[data-theme="dark"] .rn-forms-glass-card {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+body.dark-mode .rn-form-label,
+[data-theme="dark"] .rn-form-label {
+    color: #f1f5f9;
+}
+
+body.dark-mode .rn-input,
+[data-theme="dark"] .rn-input {
+    background-color: rgba(15, 23, 42, 0.72);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+}
+
+.rn-forms-glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.rn-dark-mode .rn-forms-glass-card {
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.rn-forms-hp-wrap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rn-forms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rn-forms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.rn-form-col-full {
+    grid-column: 1 / -1;
+}
+
+.rn-form-col-half {
+    grid-column: span 1;
+}
+
+@media (max-width: 640px) {
+    .rn-forms-wrapper {
+        padding: 20px;
+    }
+    .rn-forms-grid {
+        grid-template-columns: 1fr;
+    }
+    .rn-form-col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+.rn-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rn-form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.rn-dark-mode .rn-form-label {
+    color: #f1f5f9;
+}
+
+.rn-required {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+body.rn-dark-mode .rn-required {
+    background: rgba(220, 38, 38, 0.25);
+    color: #f87171;
+}
+
+.rn-optional {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+body.rn-dark-mode .rn-optional {
+    background: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+}
+
+.rn-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+    outline: none;
+}
+
+.rn-input::placeholder {
+    color: #94a3b8;
+}
+
+.rn-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.rn-input.is-invalid {
+    border-color: #dc2626;
+}
+
+body.rn-dark-mode .rn-input {
+    background-color: rgba(15, 23, 42, 0.72);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+}
+
+body.rn-dark-mode .rn-input::placeholder {
+    color: #64748b;
+}
+
+body.rn-dark-mode .rn-input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.2);
+    background-color: rgba(15, 23, 42, 0.92);
+}
+
+.rn-select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+}
+
+body.rn-dark-mode .rn-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.rn-textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.6;
+}
+
+.rn-choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.rn-choice-label,
+.rn-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #334155;
+    cursor: pointer;
+}
+
+body.rn-dark-mode .rn-choice-label,
+body.rn-dark-mode .rn-checkbox-label {
+    color: #cbd5e1;
+}
+
+.rn-choice-label input,
+.rn-checkbox-label input {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.rn-policy-link {
+    color: #2563eb;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+body.rn-dark-mode .rn-policy-link {
+    color: #60a5fa;
+}
+
+.rn-forms-submit-wrap {
+    margin-top: 8px;
+}
+
+.rn-forms-submit-btn {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rn-forms-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.rn-forms-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.rn-forms-btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: rn-forms-spin 0.8s linear infinite;
+}
+
+@keyframes rn-forms-spin {
+    to { transform: rotate(360deg); }
+}
+
+.rn-forms-feedback {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rn-forms-feedback.is-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+body.rn-dark-mode .rn-forms-feedback.is-error {
+    background: rgba(185, 28, 28, 0.2);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.rn-forms-success-box {
+    text-align: center;
+    padding: 36px 20px;
+    animation: rn-forms-fade-in 0.4s ease forwards;
+}
+
+@keyframes rn-forms-fade-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.rn-forms-success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+}
+
+.rn-forms-success-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 10px 0;
+}
+
+body.rn-dark-mode .rn-forms-success-title {
+    color: #f8fafc;
+}
+
+.rn-forms-success-desc {
+    font-size: 15px;
+    color: #64748b;
+    line-height: 1.7;
+    max-width: 56ch;
+    margin: 0 auto;
+}
+
+body.rn-dark-mode .rn-forms-success-desc {
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   送信前確認画面（日本仕様標準搭載）
+   ========================================================================== */
+.rn-confirm-screen {
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(248, 250, 252, 0.85);
+    border: 1px solid #e2e8f0;
+}
+
+body.rn-dark-mode .rn-confirm-screen {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.rn-confirm-title {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.rn-confirm-lead {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.rn-confirm-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 0 0 18px 0;
+}
+
+.rn-confirm-row {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.rn-confirm-row dt {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.rn-confirm-row dd {
+    margin: 0;
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+.rn-confirm-back-btn {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.rn-dark-mode .rn-confirm-back-btn {
+    background: rgba(51, 65, 85, 0.8);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+}
+
+/* 補足説明テキスト（ヘルプテキスト）＆ メールアドレス再入力確認 */
+.rn-field-help {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+body.rn-dark-mode .rn-field-help,
+body.dark-mode .rn-field-help,
+[data-theme="dark"] .rn-field-help {
+    color: #94a3b8;
+}
+
+.rn-email-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rn-email-pair-horizontal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 640px) {
+    .rn-email-pair-horizontal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rn-email-pair-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rn-email-confirm-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

@@ -1,0 +1,142 @@
+/**
+ * RoyalNet Form Studio 最小スタイル (構造専用 Vanilla CSS)
+ *
+ * 見た目（色・背景・枠線・影・ボタン装飾）は一切定義せず、
+ * 2カラムグリッド・ハニーポット非表示・バッジ配置・スピナー等の機能構造のみを提供します。
+ */
+
+.rn-forms-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rn-forms-hp-wrap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rn-forms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rn-forms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.rn-form-col-full {
+    grid-column: 1 / -1;
+}
+
+.rn-form-col-half {
+    grid-column: span 1;
+}
+
+@media (max-width: 640px) {
+    .rn-forms-grid {
+        grid-template-columns: 1fr;
+    }
+    .rn-form-col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+.rn-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rn-form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.rn-badge-pos-before .rn-form-label .rn-required,
+.rn-badge-pos-before .rn-form-label .rn-optional {
+    order: -1;
+}
+
+.rn-badge-pos-right .rn-form-label {
+    justify-content: space-between;
+}
+
+.rn-badge-pos-right .rn-form-label .rn-required,
+.rn-badge-pos-right .rn-form-label .rn-optional {
+    margin-left: auto;
+}
+
+.rn-badge-pos-none .rn-required,
+.rn-badge-pos-none .rn-optional {
+    display: none !important;
+}
+
+.rn-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rn-choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.rn-forms-btn-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rn-forms-spin 0.8s linear infinite;
+}
+
+@keyframes rn-forms-spin {
+    to { transform: rotate(360deg); }
+}
+
+.rn-field-help {
+    margin: 2px 0 0;
+    font-size: 0.85em;
+}
+
+.rn-email-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rn-email-pair-horizontal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 640px) {
+    .rn-email-pair-horizontal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.rn-email-pair-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.rn-email-confirm-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}

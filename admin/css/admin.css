@@ -1,0 +1,439 @@
+/**
+ * RoyalNet Form Studio 管理画面スタイル (Vanilla CSS)
+ */
+.rn-forms-admin-wrap {
+    margin-top: 20px;
+}
+
+.rn-forms-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.rn-forms-shortcode-code {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-right: 6px;
+}
+
+.rn-forms-unread-badge {
+    display: inline-block;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+}
+
+.rn-forms-builder-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #dcdcde;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    gap: 16px;
+}
+
+.rn-forms-builder-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+#rn-builder-form-title {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 6px 12px;
+    min-width: 280px;
+}
+
+.rn-forms-builder-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rn-builder-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: #059669;
+}
+
+.rn-forms-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid #dcdcde;
+    margin-bottom: 16px;
+}
+
+.rn-forms-tab-btn {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-bottom: none;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+}
+
+.rn-forms-tab-btn.is-active {
+    background: #ffffff;
+    color: #2271b1;
+    border-bottom: 2px solid #ffffff;
+    margin-bottom: -1px;
+}
+
+.rn-forms-tab-panel {
+    display: none;
+}
+
+.rn-forms-tab-panel.is-active {
+    display: block;
+}
+
+.rn-builder-workspace {
+    display: grid;
+    grid-template-columns: 220px 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.rn-builder-workspace.is-stacked {
+    grid-template-columns: 220px 1fr;
+}
+
+.rn-builder-workspace.is-stacked .rn-builder-palette {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.rn-builder-workspace.is-stacked .rn-builder-canvas {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.rn-builder-workspace.is-stacked .rn-builder-preview {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+@media (max-width: 1280px) {
+    .rn-builder-workspace {
+        grid-template-columns: 210px 1fr;
+    }
+    .rn-builder-workspace .rn-builder-palette {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+    .rn-builder-workspace .rn-builder-canvas {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .rn-builder-workspace .rn-builder-preview {
+        grid-column: 2;
+        grid-row: 2;
+    }
+}
+
+.rn-template-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+}
+
+.rn-template-bar-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-right: 4px;
+}
+
+@media (max-width: 1200px) {
+    .rn-builder-workspace {
+        grid-template-columns: 220px 1fr;
+    }
+    .rn-builder-preview {
+        grid-column: 1 / -1;
+    }
+}
+
+.rn-builder-palette,
+.rn-builder-canvas,
+.rn-builder-preview,
+.rn-settings-card {
+    background: #ffffff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.rn-builder-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.rn-builder-preview-head h3 {
+    margin: 0;
+}
+
+.rn-preview-stage {
+    padding: 18px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    transition: background 0.25s ease;
+}
+
+.rn-preview-stage.is-dark {
+    background: #0b1120;
+}
+
+.rn-preview-stage.is-dark .rn-forms-glass-card {
+    background: rgba(30, 41, 59, 0.72);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.rn-preview-stage.is-dark .rn-form-label {
+    color: #f1f5f9;
+}
+
+.rn-preview-stage.is-dark .rn-input {
+    background-color: rgba(15, 23, 42, 0.72);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+}
+
+.rn-preview-stage.is-dark .rn-choice-label,
+.rn-preview-stage.is-dark .rn-checkbox-label {
+    color: #cbd5e1;
+}
+
+.rn-palette-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.rn-palette-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.rn-palette-item:hover {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.rn-builder-field-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.rn-field-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    grid-column: 1 / -1;
+}
+
+.rn-field-card.is-half {
+    grid-column: span 1;
+}
+
+.rn-field-card.is-full {
+    grid-column: 1 / -1;
+}
+
+.rn-fld-width-toggle {
+    font-size: 11px !important;
+    min-width: 42px;
+}
+
+.rn-field-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.rn-field-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.rn-field-head-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rn-field-card-btns {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.rn-field-type-tag {
+    font-size: 11px;
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #475569;
+}
+
+.rn-field-card-body {
+    display: none;
+    padding: 14px;
+    border-top: 1px solid #e2e8f0;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.rn-field-card.is-open .rn-field-card-body {
+    display: grid;
+}
+
+.rn-field-prop {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rn-field-prop.is-full {
+    grid-column: 1 / -1;
+}
+
+.rn-field-prop label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.rn-entries-filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+}
+
+.rn-status-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.rn-status-pill.is-unread {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.rn-status-pill.is-read {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.rn-entry-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rn-entry-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.rn-entry-modal-dialog {
+    position: relative;
+    background: #ffffff;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 680px;
+    max-height: 85vh;
+    overflow: auto;
+    padding: 20px 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.rn-entry-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+/* ライブプレビュー用：最小スタイルモード表示 */
+#rn-builder-live-preview.rn-forms-mode-minimal {
+    background: transparent;
+    border: 1px dashed #cbd5e1;
+    box-shadow: none;
+    padding: 16px;
+    border-radius: 4px;
+}
+#rn-builder-live-preview.rn-forms-mode-minimal .rn-input {
+    border-radius: 2px;
+    border: 1px solid #94a3b8;
+    padding: 6px 8px;
+    box-shadow: none;
+    background: #ffffff;
+}
+#rn-builder-live-preview.rn-forms-mode-minimal .rn-forms-submit-btn {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 8px 16px;
+    width: auto;
+}
